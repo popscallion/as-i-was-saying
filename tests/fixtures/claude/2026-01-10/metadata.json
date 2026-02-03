@@ -1,0 +1,13 @@
+{
+  "backend": "claude",
+  "notes": {
+    "block_types": [],
+    "file_size_bytes": 154,
+    "row_types": [
+      "assistant",
+      "user"
+    ]
+  },
+  "schema_version": "claude.v1",
+  "source": "invented"
+}

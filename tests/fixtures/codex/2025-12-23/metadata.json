@@ -1,0 +1,16 @@
+{
+  "backend": "codex",
+  "notes": {
+    "event_msg_types": [
+      "agent_message",
+      "user_message"
+    ],
+    "file_size_bytes": 164,
+    "response_item_types": [],
+    "top_level_types": [
+      "event_msg"
+    ]
+  },
+  "schema_version": "codex.v1",
+  "source": "invented"
+}
