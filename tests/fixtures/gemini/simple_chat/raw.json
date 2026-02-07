@@ -1,0 +1,45 @@
+{
+  "sessionId": "9e3141e0-0000-4000-0000-000000000002",
+  "projectHash": "hash456",
+  "startTime": "2026-01-03T14:00:00.000Z",
+  "messages": [
+    {
+      "id": "msg-1",
+      "timestamp": "2026-01-03T14:00:00.000Z",
+      "type": "user",
+      "content": "Hello Gemini"
+    },
+    {
+      "id": "msg-2",
+      "timestamp": "2026-01-03T14:01:00.000Z",
+      "type": "gemini",
+      "content": "I will read a file.",
+      "toolCalls": [
+        {
+          "id": "call-1",
+          "name": "read_file",
+          "args": {
+            "file_path": "README.md"
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "name": "read_file",
+                "response": {
+                  "output": "# My Project"
+                }
+              }
+            }
+          ],
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "id": "error-1",
+      "timestamp": "2026-01-03T14:02:00.000Z",
+      "type": "error",
+      "content": "Something went wrong"
+    }
+  ]
+}
