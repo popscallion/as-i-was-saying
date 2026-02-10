@@ -106,3 +106,91 @@ def test_main_emit_id_with_gemini_uses_session_id(monkeypatch, capsys, tmp_path)
         app.main()
     assert exc.value.code == 0
     assert capsys.readouterr().out.strip() == "5e550002-0000-4000-0000-000000000002"
+
+
+def test_fzf_select_unavailable(monkeypatch):
+    monkeypatch.setattr(app.shutil, "which", lambda _name: None)
+    path, status = app.fzf_select([], "h")
+    assert path is None
+    assert status == "unavailable"
+
+
+def test_select_session_cancelled_exits_zero(monkeypatch):
+    monkeypatch.setattr(app, "discover_sessions", lambda **_kwargs: [{"backend": "claude"}])
+    monkeypatch.setattr(app, "fzf_select", lambda *_args, **_kwargs: (None, "cancelled"))
+    with pytest.raises(SystemExit) as exc:
+        app.select_session()
+    assert exc.value.code == 0
+
+
+def test_select_session_error_exits_one(monkeypatch):
+    monkeypatch.setattr(app, "discover_sessions", lambda **_kwargs: [{"backend": "claude"}])
+    monkeypatch.setattr(app, "fzf_select", lambda *_args, **_kwargs: (None, "error"))
+    with pytest.raises(SystemExit) as exc:
+        app.select_session()
+    assert exc.value.code == 1
+
+
+def test_convert_file_not_found(capsys):
+    app.convert("/tmp/does-not-exist-123.jsonl")
+    assert "File not found" in capsys.readouterr().out
+
+
+def test_convert_writes_output_file(tmp_path):
+    src = tmp_path / "s.jsonl"
+    out = tmp_path / "out.md"
+    src.write_text(
+        '{"type":"user","timestamp":"2026-01-01T00:00:00Z","message":{"content":"hello"}}\n',
+        encoding="utf-8",
+    )
+    app.convert(str(src), output_file=str(out), mode="chat", backend="claude")
+    text = out.read_text(encoding="utf-8")
+    assert "# Transcript:" in text
+    assert "hello" in text
+
+
+def test_convert_head_filters_to_first_text_event(tmp_path):
+    src = tmp_path / "s.jsonl"
+    src.write_text(
+        "\n".join(
+            [
+                '{"type":"user","timestamp":"2026-01-01T00:00:00Z","message":{"content":"first"}}',
+                '{"type":"assistant","timestamp":"2026-01-01T00:00:01Z","message":{"content":"second"}}',
+            ]
+        ),
+        encoding="utf-8",
+    )
+    out = tmp_path / "out.md"
+    app.convert(str(src), output_file=str(out), mode="chat", backend="claude", head=1)
+    text = out.read_text(encoding="utf-8")
+    assert "first" in text
+    assert "second" not in text
+
+
+def test_main_invalid_since_value_exits_2(monkeypatch):
+    class _TtyIn:
+        @staticmethod
+        def isatty():
+            return True
+
+    monkeypatch.setattr(sys, "stdin", _TtyIn())
+    monkeypatch.setattr(sys, "argv", ["as_i_was_saying.py", "--since", "bad"])
+    with pytest.raises(SystemExit) as exc:
+        app.main()
+    assert exc.value.code == 2
+
+
+def test_main_unknown_path_defaults_backend_to_claude(monkeypatch, tmp_path):
+    src = tmp_path / "x.jsonl"
+    src.write_text('{"type":"user","message":{"content":"x"}}\n', encoding="utf-8")
+    called = {}
+
+    def fake_convert(filepath, output_file, mode, backend, redaction, tail, head):
+        called["backend"] = backend
+        called["filepath"] = filepath
+
+    monkeypatch.setattr(app, "convert", fake_convert)
+    monkeypatch.setattr(sys, "argv", ["as_i_was_saying.py", str(src)])
+    app.main()
+    assert called["backend"] == "claude"
+    assert called["filepath"] == str(src)
