@@ -11,12 +11,12 @@ def test_resolve_session_by_id_exact_full_id(monkeypatch):
         {
             "path": Path("/tmp/a.jsonl"),
             "backend": "codex",
-            "session_id": "000000000001",
-            "full_session_id": "5e550001-0000-7000-0000-000000000001",
+            "session_id": "00000000c0de",
+            "full_session_id": "c0dec0de-0000-7000-0000-00000000c0de",
         }
     ]
     monkeypatch.setattr(app, "scan_sessions_for_resolution", lambda **_kwargs: sessions)
-    matched = app.resolve_session_by_id("5e550001-0000-7000-0000-000000000001")
+    matched = app.resolve_session_by_id("c0dec0de-0000-7000-0000-00000000c0de")
     assert str(matched["path"]) == "/tmp/a.jsonl"
 
 
@@ -133,7 +133,7 @@ def test_id_flag_resolves_and_converts(monkeypatch):
         called["backend"] = backend
 
     monkeypatch.setattr(app, "convert", fake_convert)
-    monkeypatch.setattr(sys, "argv", ["as_i_was_saying.py", "--id", "5e550001"])
+    monkeypatch.setattr(sys, "argv", ["as_i_was_saying.py", "--id", "c0dec0de"])
     app.main()
 
     assert called["filepath"] == "/tmp/id.jsonl"
@@ -224,12 +224,12 @@ def test_emit_id_round_trips_with_id_selector(monkeypatch, tmp_path, capsys):
     codex_root = tmp_path / "codex"
     session_dir = codex_root / "2026" / "02" / "12"
     session_dir.mkdir(parents=True)
-    session_id = "5e550001-0000-7000-0000-000000000001"
+    session_id = "c0dec0de-0000-7000-0000-00000000c0de"
     session = session_dir / (
         "rollout-2026-02-12T10-00-01-{0}.jsonl".format(session_id)
     )
     session.write_text(
-        '{"type":"session_meta","payload":{"id":"5e550001-0000-7000-0000-000000000001"}}\n'
+        '{"type":"session_meta","payload":{"id":"c0dec0de-0000-7000-0000-00000000c0de"}}\n'
         '{"type":"event_msg","payload":{"type":"user_message","text":"hello"}}\n',
         encoding="utf-8",
     )

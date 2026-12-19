@@ -52,6 +52,11 @@ if [ -d "$scan_path" ]; then
   fi
 fi
 
+# Tree-wide: home paths (plain and encoded), real-shaped ids, long hex digests.
+if ! uv run python tools/privacy_scan.py; then
+  privacy_fail=1
+fi
+
 if [ "$privacy_fail" -ne 0 ]; then
   exit 1
 fi

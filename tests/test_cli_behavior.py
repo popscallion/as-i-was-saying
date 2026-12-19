@@ -74,9 +74,9 @@ def test_main_emit_path_with_input_file(monkeypatch, capsys, tmp_path):
 
 
 def test_main_emit_id_with_input_file(monkeypatch, capsys, tmp_path):
-    session = tmp_path / "rollout-2026-02-09T15-10-02-5e550001-0000-7000-0000-000000000001.jsonl"
+    session = tmp_path / "rollout-2026-01-02T03-04-05-c0dec0de-0000-7000-0000-00000000c0de.jsonl"
     session.write_text(
-        '{"type":"session_meta","payload":{"id":"5e550001-0000-7000-0000-000000000001"}}\n'
+        '{"type":"session_meta","payload":{"id":"c0dec0de-0000-7000-0000-00000000c0de"}}\n'
         '{"type":"user","message":{"content":"u"}}\n',
         encoding="utf-8",
     )
@@ -88,13 +88,13 @@ def test_main_emit_id_with_input_file(monkeypatch, capsys, tmp_path):
     with pytest.raises(SystemExit) as exc:
         app.main()
     assert exc.value.code == 0
-    assert capsys.readouterr().out.strip() == "5e550001-0000-7000-0000-000000000001"
+    assert capsys.readouterr().out.strip() == "c0dec0de-0000-7000-0000-00000000c0de"
 
 
 def test_main_emit_id_with_gemini_uses_session_id(monkeypatch, capsys, tmp_path):
-    session = tmp_path / "session-2026-02-09T20-05-9e310002.json"
+    session = tmp_path / "session-2026-01-02T03-04-9e3141e0.json"
     session.write_text(
-        '{"sessionId":"5e550002-0000-4000-0000-000000000002","messages":[]}',
+        '{"sessionId":"9e3141e0-0000-4000-0000-000000000001","messages":[]}',
         encoding="utf-8",
     )
     monkeypatch.setattr(
@@ -105,7 +105,7 @@ def test_main_emit_id_with_gemini_uses_session_id(monkeypatch, capsys, tmp_path)
     with pytest.raises(SystemExit) as exc:
         app.main()
     assert exc.value.code == 0
-    assert capsys.readouterr().out.strip() == "5e550002-0000-4000-0000-000000000002"
+    assert capsys.readouterr().out.strip() == "9e3141e0-0000-4000-0000-000000000001"
 
 
 def test_fzf_select_unavailable(monkeypatch):

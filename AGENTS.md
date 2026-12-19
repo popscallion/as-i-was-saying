@@ -67,12 +67,17 @@ This file defines development rules and architectural choices for this repo. It 
 
 ## Pre-Commit Hook
 
-- The repo uses `.githooks/pre-commit` and expects `core.hooksPath` to be set to `.githooks`.
+- The repo uses `.githooks/pre-commit` and `.githooks/commit-msg`, and expects `core.hooksPath` to be set to `.githooks`.
 - If hooks are missing, run:
   - `git config core.hooksPath .githooks`
 - The pre-commit hook runs:
+  - the fixture privacy scans (emails, URLs, IPs, tokens in `tests/fixtures`)
+  - `uv run python tools/privacy_scan.py` (every tracked file: plain and encoded home paths, real-shaped session ids, long hex digests)
   - `uv lock --check`
   - `uv run python -m pytest -q`
+- The commit-msg hook runs `tools/privacy_scan.py --message` on the commit message.
+- Test ids are invented with a fourth group starting 0 to 7 (`c0dec0de-0000-7000-0000-00000000c0de`); the scan refuses the RFC 4122 variant (8, 9, a, b) that every real id carries.
+- `tests/test_privacy_scan.py` plants each kind of hit and must keep failing on it; extend it with any new check.
 
 ## Change Discipline
 

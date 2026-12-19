@@ -178,7 +178,10 @@ rg -n "https?://" tests/fixtures | rg -n -v "https?://HOST-"
 rg -n "\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b" tests/fixtures
 rg -n "\\b(?:[0-9A-Fa-f]{1,4}:){2,}[0-9A-Fa-f]{1,4}\\b" tests/fixtures
 rg -n "\\b(sk-[A-Za-z0-9]{10,}|sk_live_[A-Za-z0-9]{10,}|gh[opurs]_[A-Za-z0-9]{30,}|xox[baprs]-[A-Za-z0-9-]{10,}|A(?:KIA|SIA)[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|ya29\\.[0-9A-Za-z_-]+)\\b" tests/fixtures
+uv run python tools/privacy_scan.py
 ```
+
+`tools/privacy_scan.py` checks every tracked file for home paths (plain, or encoded as in `-Users-<name>-`), real-shaped session ids and long hex digests. Invented ids pass when their fourth group starts with 0 to 7 (for example `c0dec0de-0000-7000-0000-00000000c0de`); real ones never do.
 
 ## Maintenance & Agent Skills
 
@@ -203,7 +206,7 @@ Regenerate expected outputs with:
 uv run python tools/regenerate_fixtures.py
 ```
 
-The pre-commit hook runs `uv lock --check`, `pytest`, and privacy scans against `tests/fixtures`.
+The pre-commit hook runs `uv lock --check`, `pytest`, the privacy scans above against `tests/fixtures`, and `tools/privacy_scan.py` over every tracked file. A commit-msg hook runs `tools/privacy_scan.py` on the commit message.
 
 ### History Scrub (if needed)
 

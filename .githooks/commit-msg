@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root"
+
+# The same identifier scan as pre-commit, on the commit message.
+uv run python tools/privacy_scan.py --message "$1"

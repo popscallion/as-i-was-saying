@@ -64,7 +64,7 @@ def _run_main(monkeypatch, argv):
 
 
 def _make_claude_session(tmp_path):
-    path = tmp_path / "5e550003-0000-4000-0000-000000000003.jsonl"
+    path = tmp_path / "c1a0dec0-0000-4000-0000-000000000001.jsonl"
     path.write_text(
         "\n".join(
             [
@@ -78,9 +78,9 @@ def _make_claude_session(tmp_path):
 
 
 def _make_codex_session(tmp_path):
-    path = tmp_path / "rollout-2026-02-09T15-10-02-5e550001-0000-7000-0000-000000000001.jsonl"
+    path = tmp_path / "rollout-2026-01-02T03-04-05-c0dec0de-0000-7000-0000-00000000c0de.jsonl"
     path.write_text(
-        '{"type":"session_meta","payload":{"id":"5e550001-0000-7000-0000-000000000001"}}\n'
+        '{"type":"session_meta","payload":{"id":"c0dec0de-0000-7000-0000-00000000c0de"}}\n'
         '{"type":"event_msg","timestamp":"t","payload":{"type":"user_message","text":"u"}}\n',
         encoding="utf-8",
     )
@@ -88,11 +88,11 @@ def _make_codex_session(tmp_path):
 
 
 def _make_gemini_session(tmp_path):
-    path = tmp_path / "session-2026-02-09T20-05-9e310002.json"
+    path = tmp_path / "session-2026-01-02T03-04-9e3141e0.json"
     path.write_text(
         json.dumps(
             {
-                "sessionId": "5e550002-0000-4000-0000-000000000002",
+                "sessionId": "9e3141e0-0000-4000-0000-000000000001",
                 "messages": [{"type": "user", "timestamp": "t", "content": "hello"}],
             }
         ),
@@ -157,7 +157,7 @@ def test_readme_example_case_behaviors(command, case, monkeypatch, tmp_path, cap
         monkeypatch.setattr(app, "select_session", lambda **_kwargs: str(codex))
         monkeypatch.setattr(app, "infer_backend_from_path", lambda _path: "codex")
         assert _run_main(monkeypatch, ["--emit", "id"]) == 0
-        assert capsys.readouterr().out.strip() == "5e550001-0000-7000-0000-000000000001"
+        assert capsys.readouterr().out.strip() == "c0dec0de-0000-7000-0000-00000000c0de"
         return
 
     if case == "pipe_output":
@@ -188,7 +188,7 @@ def test_readme_example_case_behaviors(command, case, monkeypatch, tmp_path, cap
 
     if case == "emit_gemini_id":
         assert _run_main(monkeypatch, ["--backend", "gemini", str(gemini), "--emit", "id"]) == 0
-        assert capsys.readouterr().out.strip() == "5e550002-0000-4000-0000-000000000002"
+        assert capsys.readouterr().out.strip() == "9e3141e0-0000-4000-0000-000000000001"
         return
 
     if case == "tail":

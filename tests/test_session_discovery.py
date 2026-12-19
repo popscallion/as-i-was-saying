@@ -96,20 +96,20 @@ def test_extract_session_id_backend_normalization():
     from pathlib import Path
 
     claude = app.extract_session_id(
-        Path("/tmp/5e550003-0000-4000-0000-000000000003.jsonl"), "claude"
+        Path("/tmp/c1a0dec0-0000-4000-0000-000000000001.jsonl"), "claude"
     )
     codex = app.extract_session_id(
-        Path("/tmp/rollout-2026-02-09T15-10-02-5e550001-0000-7000-0000-000000000001.jsonl"),
+        Path("/tmp/rollout-2026-01-02T03-04-05-c0dec0de-0000-7000-0000-00000000c0de.jsonl"),
         "codex",
     )
     gemini = app.extract_session_id(
-        Path("/tmp/session-2026-02-09T20-05-9e310002.json"),
+        Path("/tmp/session-2026-01-02T03-04-9e3141e0.json"),
         "gemini",
     )
 
-    assert claude == "5e550003"
-    assert codex == "000000000001"
-    assert gemini == "9e310002"
+    assert claude == "c1a0dec0"
+    assert codex == "00000000c0de"
+    assert gemini == "9e3141e0"
 
 
 def test_get_session_context_jsonl_latest_and_earliest(tmp_path):
@@ -163,10 +163,10 @@ def test_format_context_column_fixed_width():
 
 
 def test_session_id_for_path_codex_falls_back_to_filename_uuid(tmp_path):
-    session = tmp_path / "rollout-2026-02-10T10-15-39-5e550004-0000-5000-0000-000000000004.jsonl"
+    session = tmp_path / "rollout-2026-02-10T10-15-39-5e551000-0000-5000-0000-000000000001.jsonl"
     session.write_text('{"type":"user","message":{"content":"x"}}\n', encoding="utf-8")
     sid = app.session_id_for_path(str(session), "codex")
-    assert sid == "5e550004-0000-5000-0000-000000000004"
+    assert sid == "5e551000-0000-5000-0000-000000000001"
 
 
 def test_session_id_for_path_gemini_falls_back_to_stem_when_no_uuid(tmp_path):
