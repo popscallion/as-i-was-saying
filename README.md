@@ -161,14 +161,12 @@ The tool automatically detects sessions in these default locations. You can over
 
 ## Privacy Notes
 
-- Fixtures are anonymized, but logs can still contain sensitive data.
-- Anonymization is pattern-based and not guaranteed to catch every secret; review before sharing.
+- Fixtures are invented, never copied from a real session: no real names, paths, ids or text, not even anonymized.
+- Your own logs can contain sensitive data. Anonymization and redaction are pattern-based and not guaranteed to catch every secret; review before sharing.
 - The anonymizer also redacts bare domains, IP addresses, and common token formats, which may over-redact legitimate text.
-- Do not publish raw logs; anonymize before sharing or opening a PR.
-- Keep fixtures minimal (single short session per backend) and trim large tool outputs.
+- Do not publish raw logs, and do not turn them into fixtures; write a small invented fixture for the case instead.
 - If you fork this repo and are not contributing back, keep the fork private.
 - If you scrub history, delete any remote tags or branches that still reference pre-scrub commits.
-- Anonymized fixtures are not guaranteed safe for public posting.
 
 **Fixture Checklist**
 Run these scans before committing fixtures:
@@ -200,7 +198,7 @@ uv pip install -e '.[dev]'
 uv run python -m pytest -q
 ```
 
-Fixtures are anonymized JSONL samples under `tests/fixtures/` with expected outputs.
+Fixtures are small invented samples under `tests/fixtures/` with expected outputs.
 Regenerate expected outputs with:
 ```bash
 uv run python tools/regenerate_fixtures.py

@@ -46,13 +46,16 @@ This file defines development rules and architectural choices for this repo. It 
   - `thoughts`: include thinking and tool usage; omit tool outputs.
   - `verbose`: include full tool outputs.
 
-## Fixtures and Anonymization
+## Fixtures
 
 - Fixtures live in `tests/fixtures/`.
-- Always anonymize source JSONL before committing fixtures:
-  - Use `tools/anonymize_jsonl.py`.
-  - Replace home paths, UUIDs, emails, and hostnames; truncate long strings.
-  - Preserve JSON structure; write keys sorted for stable diffs.
+- Fixtures are invented, never copied from a real session, not even anonymized:
+  - No real names, home paths, repo or folder names, session titles, ids, hashes or text from a real log.
+  - Write them by hand from the backend's schema, as small as the case needs.
+  - Invented ids use a fourth group starting 0 to 7 (see Pre-Commit Hook).
+  - Write keys sorted for stable diffs.
+- `metadata.json` beside a fixture describes the invented raw file, with `"source": "invented"`.
+- `tools/anonymize_fixture.py` is for a user's own logs, not for making fixtures.
 - Keep `tests/fixtures/manifest.json` up to date.
 - Regenerate expected outputs with:
   - `uv run python tools/regenerate_fixtures.py`
