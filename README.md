@@ -165,7 +165,6 @@ The tool automatically detects sessions in these default locations. You can over
 - Your own logs can contain sensitive data. Anonymization and redaction are pattern-based and not guaranteed to catch every secret; review before sharing.
 - The anonymizer also redacts bare domains, IP addresses, and common token formats, which may over-redact legitimate text.
 - Do not publish raw logs, and do not turn them into fixtures; write a small invented fixture for the case instead.
-- If you fork this repo and are not contributing back, keep the fork private.
 - If you scrub history, delete any remote tags or branches that still reference pre-scrub commits.
 
 **Fixture Checklist**
